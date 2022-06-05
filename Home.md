@@ -42,7 +42,3 @@
 
 [👉🏼 깃헙 링크 바로가기](https://github.com/KU-Stacks/kuring-ios-commons)
 
-
-## 이 프로젝트의 개발자
-
-이 오픈 프로젝트는 쿠링 iOS 팀에 의해 운영관리 됩니다.
