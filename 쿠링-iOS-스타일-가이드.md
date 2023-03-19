@@ -9,15 +9,14 @@
 
 ### 변수명
 
-```swift
-var name: String
-var name = "" // 타입 선언은 선택적
-var isViewPresented: Bool
-var isOnboardPresented: Bool
-var notices: [Notice]
-```
-
 - lowerCamelCase를 사용합니다.
+    ```swift
+    var name: String
+    var name = "" // 타입 선언은 선택적
+    var isViewPresented: Bool
+    var isOnboardPresented: Bool
+    var notices: [Notice]
+    ```
 
 - Bool 타입의 경우, 하단의 규칙을 따릅니다.
     - `is + 과거분사의 수동태` : 일반 변수에서 사용합니다.
@@ -49,32 +48,32 @@ var notices: [Notice]
 
 - UpperCamelCase를 사용합니다.
 - ObservableObject를 준수하는 DataModel의 경우 ViewModel 형식의 네이밍을 가급적 피하도록 합니다.
-```swift
-class Subscription: ObservableObject { ... }
+    ```swift
+    class Subscription: ObservableObject { ... }
 
-struct SubscriptionView: View {
-		// GOOD!
-    @StateObject var subscription = Subscription()
-		// Hmm...
-    @StateObject var viewModel = Subscription()
-    // Oops...
-    @StateObject var viewModel = SubscriptionViewModel()
-}
-```
+    struct SubscriptionView: View {
+	// GOOD!
+        @StateObject var subscription = Subscription()
+	// Hmm...
+        @StateObject var viewModel = Subscription()
+        // Oops...
+        @StateObject var viewModel = SubscriptionViewModel()
+    }
+    ```
 - 단, 뷰 이름 또는 이미 존재하는 Model과 중복되는 경우 뒤에 Model를 명시합니다. 이 경우 뷰에서는 dataModel 이라는 네이밍을 사용합니다.
 
-```swift
-class NoticeListModel: ObservableObject { ... }
+    ```swift
+    class NoticeListModel: ObservableObject { ... }
 
-struct NoticeList: View {
-    // GOOD!
-    @StateObject var dataModel = NoticeListModel()
-    // Oh...
-    @StateObject var viewModel = NoticeListModel()
-    // What's wrong with you...
-    @StateObject var viewModel = NoticeListViewModel()
-}
-```
+    struct NoticeList: View {
+        // GOOD!
+        @StateObject var dataModel = NoticeListModel()
+        // Oh...
+        @StateObject var viewModel = NoticeListModel()
+        // What's wrong with you...
+        @StateObject var viewModel = NoticeListViewModel()
+    }
+    ```
 
 ### 함수명
 
